@@ -1,0 +1,81 @@
+{
+  "name": "pushit",
+  "displayName": "PushIt",
+  "description": "One-command Git push to GitHub — handles init, LFS, branches, auth errors, and cross-platform differences automatically.",
+  "version": "1.0.0",
+  "publisher": "your-publisher-name",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other", "SCM Providers"],
+  "keywords": ["git", "github", "push", "commit", "lfs"],
+  "icon": "icon.png",
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "pushit.push",
+        "title": "PushIt: Push to GitHub",
+        "icon": "$(cloud-upload)"
+      },
+      {
+        "command": "pushit.quickPush",
+        "title": "PushIt: Quick Push (use last settings)",
+        "icon": "$(cloud-upload)"
+      }
+    ],
+    "configuration": {
+      "title": "PushIt",
+      "properties": {
+        "pushit.lfsThreshold": {
+          "type": "number",
+          "default": 94371840,
+          "description": "File size threshold in bytes above which Git LFS tracking is suggested. Default is 90MB."
+        },
+        "pushit.defaultBranch": {
+          "type": "string",
+          "default": "main",
+          "description": "Default branch name to pre-fill in the branch prompt."
+        },
+        "pushit.showStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show PushIt button in the status bar."
+        },
+        "pushit.autoDetectShell": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically detect and use the appropriate shell for your OS."
+        }
+      }
+    },
+    "menus": {
+      "editor/title": [
+        {
+          "command": "pushit.push",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/mocha": "^10.0.6",
+    "@types/node": "18.x",
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "eslint": "^9.0.0",
+    "typescript": "^5.3.2",
+    "@vscode/test-cli": "^0.0.4",
+    "@vscode/test-electron": "^2.3.8"
+  }
+}
